@@ -1,4 +1,4 @@
-# 🧘 Yoga for Programmers - Class Schedule
+#  Yoga for Programmers - Class Schedule
 
 A modern, interactive web application for browsing and enrolling in yoga classes designed specifically for programmers. Features dynamic content loading, elegant UI, and real-time class availability tracking.
 
