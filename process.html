@@ -1,0 +1,90 @@
+<h2>Enrollment Confirmation</h2>
+
+<p style="font-size: 1.2em; margin: 20px 0;">
+    <strong>Thank you for enrolling!</strong>
+</p>
+
+<p>
+    We've received your enrollment request for the <strong><span id="levelDisplay">Yoga</span></strong> class. You will receive a confirmation email shortly with further instructions.
+</p>
+
+<div style="background: rgba(255, 255, 255, 0.3); padding: 15px; border-radius: 8px; margin: 20px auto; max-width: 80%;">
+    <h3 style="margin-top: 0;">Class Capacity Information</h3>
+    <p><strong>Maximum Students:</strong> 15 per class</p>
+    <p><strong>Current Availability:</strong> <span id="availabilityStatus">Spots available!</span></p>
+    <p style="font-size: 0.9em; margin-bottom: 0;">
+        <em>Note: Classes fill up quickly. Your spot will be confirmed once you complete the registration form.</em>
+    </p>
+</div>
+
+<h3>What's Next?</h3>
+
+<table style="width: 90%; margin: 20px auto;">
+    <tr>
+        <th style="width: 40%;">Step</th>
+        <th>Details</th>
+    </tr>
+    <tr>
+        <td><strong>1. Check Your Email</strong></td>
+        <td>Look for a confirmation message within 24 hours</td>
+    </tr>
+    <tr>
+        <td><strong>2. Complete Registration</strong></td>
+        <td>Fill out the registration form sent to you</td>
+    </tr>
+    <tr>
+        <td><strong>3. Attend Your First Class</strong></td>
+        <td>Arrive 15 minutes early for orientation</td>
+    </tr>
+    <tr>
+        <td><strong>4. Bring Required Items</strong></td>
+        <td>Yoga mat, water bottle, and comfortable clothes</td>
+    </tr>
+</table>
+
+<p style="margin-top: 30px;">
+    <strong>Questions?</strong> Contact us at <a href="mailto:info@yogaforprogrammers.com" style="color: #1f394d; text-decoration: underline;">info@yogaforprogrammers.com</a>
+</p>
+
+<form action="classes.html" style="margin-top: 30px;">
+    <input type="submit" value="Back to Schedule">
+</form>
+
+<script>
+// Get the level from URL parameters
+function getUrlParameter(name) {
+    name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+    var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+    var results = regex.exec(location.search);
+    return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+}
+
+// Display the enrolled level
+var level = getUrlParameter('level');
+var levelDisplay = document.getElementById('levelDisplay');
+var availabilityStatus = document.getElementById('availabilityStatus');
+
+if (level) {
+    // Capitalize first letter
+    var levelName = level.charAt(0).toUpperCase() + level.slice(1);
+    levelDisplay.textContent = levelName;
+    
+    // Simulate different availability for different levels
+    var currentEnrollment = {
+        'beginner': 8,
+        'intermediate': 12,
+        'advanced': 5
+    };
+    
+    var enrolled = currentEnrollment[level.toLowerCase()] || 0;
+    var available = 15 - enrolled;
+    
+    if (available > 5) {
+        availabilityStatus.innerHTML = '<span style="color: #2d5016; font-weight: bold;">' + available + ' spots remaining</span>';
+    } else if (available > 0) {
+        availabilityStatus.innerHTML = '<span style="color: #856404; font-weight: bold;">Only ' + available + ' spots left! Hurry!</span>';
+    } else {
+        availabilityStatus.innerHTML = '<span style="color: #721c24; font-weight: bold;">Waitlist only</span>';
+    }
+}
+</script>
